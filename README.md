@@ -1,10 +1,10 @@
 # MarineChain Historical AIS Replay Reports
 
-Documentation for the historical AISStream input used to evaluate the PQ-MarineChain maritime telemetry prototype.
+The historical AIS dataset used to evaluate the PQ-MarineChain maritime telemetry prototype, with a data dictionary and a validation notebook.
 
 | Item | Value |
 |---|---|
-| Historical source | AISStream |
+| Historical source | [AISStream](https://aisstream.io/) |
 | Message window | 2026-11-26T10:32:51.264977Z to 2026-11-26T13:31:23.461379Z |
 | Reports retained | 9,376 |
 | Distinct MMSIs | 1,112 |
@@ -15,15 +15,16 @@ Documentation for the historical AISStream input used to evaluate the PQ-MarineC
 
 ## Files
 
+- [Download the original project CSV](https://raw.githubusercontent.com/Siddartharekanti/marinechain-historical-ais-replay/main/MarineChain_AIS_project_ready.csv).
 - [Data dictionary](data_dictionary.csv) gives the definitions, units, and availability conventions for the cleaned input.
 - [Cleaning manifest](cleaning_manifest.json) records input and export checksums, row counts, and field provenance.
 - [Dataset profile](dataset_profile.json) summarizes the schema and capture window.
-- [Validation notebook](MarineChain_Historical_AIS_Validation.ipynb) checks the manifest and reports aggregate counts when run with an authorized local copy of the historical CSV.
+- [Validation notebook](MarineChain_Historical_AIS_Validation.ipynb) checks the included CSV against the manifest and reports aggregate counts.
 
 ## Notebook validation results
 
 The [executed notebook](MarineChain_Historical_AIS_Validation.ipynb) records the validation results for version 1.0.0. The CSV SHA-256 matched the manifest. The run confirmed **9,376 reports**, **1,112 distinct MMSIs**, **20 columns**, zero duplicate report keys, and zero blank output cells. The saved cells include message type and optional-field provenance counts.
 
-## Data availability
+## Run the notebook
 
-The historical AISStream CSV is kept locally while redistribution permission is unverified. This repository contains documentation and validation code. The historical capture is required to reproduce the paper's replay input exactly.
+Clone the repository or [download the ZIP](https://github.com/Siddartharekanti/marinechain-historical-ais-replay/archive/refs/heads/main.zip) and extract it. From that folder, open `MarineChain_Historical_AIS_Validation.ipynb` in Jupyter Notebook or JupyterLab and run all cells. The notebook reads the included CSV, manifest, profile, and data dictionary from the repository folder. It uses Python's standard library and requires no AISStream API key.
