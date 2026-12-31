@@ -20,6 +20,10 @@ Documentation for the historical AISStream input used to evaluate the PQ-MarineC
 - [Dataset profile](dataset_profile.json) summarizes the schema and capture window.
 - [Validation notebook](MarineChain_Historical_AIS_Validation.ipynb) checks the manifest and reports aggregate counts when run with an authorized local copy of the historical CSV.
 
+## Notebook validation results
+
+The [executed notebook](MarineChain_Historical_AIS_Validation.ipynb) records the validation results for version 1.0.0. The CSV SHA-256 matched the manifest. The run confirmed **9,376 reports**, **1,112 distinct MMSIs**, **20 columns**, zero duplicate report keys, and zero blank output cells. The saved cells include message type and optional-field provenance counts.
+
 ## Data availability
 
 The historical AISStream CSV is kept locally while redistribution permission is unverified. This repository contains documentation and validation code. The historical capture is required to reproduce the paper's replay input exactly.
