@@ -1,0 +1,21 @@
+column,logical_type,unit_or_format,description,availability_or_provenance
+received_utc,datetime,ISO 8601 UTC timestamp,Time the report was received by the recorded collection pipeline,Required and preserved from the input
+message_time_utc,datetime,ISO 8601 UTC timestamp,Recorded AIS message time,Required and preserved from the input; part of the record key
+mmsi,string,9 digits,Maritime Mobile Service Identity as reported in the message,Required and preserved from the input; part of the record key
+ship_name,string,text,Vessel name from the captured record when present,AIS_NAME_UNAVAILABLE marks absence; check ship_name_provenance
+latitude,number,decimal degrees,Recorded AIS latitude in the interval -90 to 90,Required; position_provenance is RECORDED
+longitude,number,decimal degrees,Recorded AIS longitude in the interval -180 to 180,Required; position_provenance is RECORDED
+sog_knots,number,knots,Reported speed over ground through the 102.2-knot saturation code,102.3 means unavailable; 102.2 with RECORDED_SATURATED is the recorded upper code
+cog_degrees,number,degrees,Reported course over ground in the range 0 to 359.9,360 means unavailable; check cog_degrees_provenance
+heading_degrees,integer,degrees,Reported true heading in the range 0 to 359,Some values have a .0 suffix; 511 means unavailable; check heading_degrees_provenance
+navigation_status,integer,AIS status code,Reported or explicitly encoded AIS navigation status in the range 0 to 15,Some values have a .0 suffix; 15 is undefined; use navigation_status_provenance to distinguish recorded undefined and omitted status
+message_type,string,category,AISStream decoded report type,"PositionReport, StandardClassBPositionReport, ExtendedClassBPositionReport"
+source,string,category,Recorded source label,AISStream for all rows in this export
+source_row,string,source row reference,Traceability value copied from the input snapshot,Required; preserve as supplied rather than treating it as the row number in the cleaned export
+position_provenance,string,category,Provenance of the AIS position,RECORDED for all retained rows
+received_delay_seconds,number,seconds,Receipt timestamp minus AIS message timestamp,Derived and formatted to six decimal places
+ship_name_provenance,string,category,Whether the name was present in the captured input,RECORDED or UNAVAILABLE
+sog_knots_provenance,string,category,Whether speed was available and at its upper recorded code,"RECORDED, RECORDED_SATURATED, or UNAVAILABLE"
+cog_degrees_provenance,string,category,Whether course over ground was available,RECORDED or UNAVAILABLE
+heading_degrees_provenance,string,category,Whether true heading was available,RECORDED or UNAVAILABLE
+navigation_status_provenance,string,category,Whether status was defined in the input or omitted,"RECORDED, RECORDED_UNDEFINED, or NOT_TRANSMITTED_CLASS_B in this export"

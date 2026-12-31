@@ -1,0 +1,27 @@
+{
+  "title": "MarineChain Historical AIS Dataset",
+  "version": "1.0.0",
+  "dataset_kind": "historical AIS observations",
+  "source": "AISStream",
+  "file": "MarineChain_AIS_project_ready.csv",
+  "format": "CSV",
+  "encoding": "UTF-8",
+  "reports": 9376,
+  "distinct_mmsis": 1112,
+  "columns": 20,
+  "record_key": [
+    "mmsi",
+    "message_time_utc"
+  ],
+  "first_message_utc": "2026-11-26T10:32:51.264977Z",
+  "last_message_utc": "2026-11-26T13:31:23.461379Z",
+  "sha256": "669363d1a06590055eec55b96050baf10e02487ae291b427b342bd831ef3b1d2",
+  "message_type_counts": {
+    "PositionReport": 8296,
+    "StandardClassBPositionReport": 979,
+    "ExtendedClassBPositionReport": 101
+  },
+  "duplicate_output_keys": 0,
+  "blank_output_cells": 0,
+  "redistribution_status": "Unverified"
+}

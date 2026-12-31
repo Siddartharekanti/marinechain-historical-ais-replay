@@ -1,0 +1,72 @@
+{
+  "source_csv": "data/MarineChain_AIS_cleaned.csv",
+  "source_sha256": "f60dc161d91f6d874819526067985c7b303271f82d0bfb79375ef123bee2d9a3",
+  "export_csv": "data/MarineChain_AIS_project_ready.csv",
+  "export_sha256": "669363d1a06590055eec55b96050baf10e02487ae291b427b342bd831ef3b1d2",
+  "input_rows": 9376,
+  "retained_rows": 9376,
+  "rejected_rows": 0,
+  "vessels": 1112,
+  "blank_cells": 0,
+  "duplicate_record_keys": 0,
+  "columns": [
+    "received_utc",
+    "message_time_utc",
+    "mmsi",
+    "ship_name",
+    "latitude",
+    "longitude",
+    "sog_knots",
+    "cog_degrees",
+    "heading_degrees",
+    "navigation_status",
+    "message_type",
+    "source",
+    "source_row",
+    "position_provenance",
+    "received_delay_seconds",
+    "ship_name_provenance",
+    "sog_knots_provenance",
+    "cog_degrees_provenance",
+    "heading_degrees_provenance",
+    "navigation_status_provenance"
+  ],
+  "provenance_counts": {
+    "ship_name_provenance": {
+      "RECORDED": 9187,
+      "UNAVAILABLE": 189
+    },
+    "sog_knots_provenance": {
+      "RECORDED": 9304,
+      "UNAVAILABLE": 70,
+      "RECORDED_SATURATED": 2
+    },
+    "cog_degrees_provenance": {
+      "RECORDED": 8624,
+      "UNAVAILABLE": 752
+    },
+    "heading_degrees_provenance": {
+      "UNAVAILABLE": 3244,
+      "RECORDED": 6132
+    },
+    "navigation_status_provenance": {
+      "RECORDED": 7733,
+      "NOT_TRANSMITTED_CLASS_B": 1080,
+      "RECORDED_UNDEFINED": 563
+    }
+  },
+  "message_types": {
+    "PositionReport": 8296,
+    "StandardClassBPositionReport": 979,
+    "ExtendedClassBPositionReport": 101
+  },
+  "first_message_utc": "2026-11-26T10:32:51.264977Z",
+  "last_message_utc": "2026-11-26T13:31:23.461379Z",
+  "unavailable_codes": {
+    "ship_name": "AIS_NAME_UNAVAILABLE",
+    "sog_knots": "102.3",
+    "cog_degrees": "360",
+    "heading_degrees": "511",
+    "navigation_status": "15"
+  }
+}
